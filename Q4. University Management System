@@ -1,0 +1,94 @@
+DROP TABLE IF EXISTS Faculty;
+DROP TABLE IF EXISTS Department;
+DROP TABLE IF EXISTS Program;
+DROP TABLE IF EXISTS Course;
+DROP TABLE IF EXISTS Prerequisite;
+DROP TABLE IF EXISTS Student;
+DROP TABLE IF EXISTS Teacher;
+DROP TABLE IF EXISTS Enrollment;
+DROP TABLE IF EXISTS Teaches;
+DROP TABLE IF EXISTS Classroom;
+DROP TABLE IF EXISTS Timetable;
+DROP TABLE IF EXISTS Examination;
+
+CREATE TABLE Faculty (
+    faculty_id INT PRIMARY KEY,
+    name       VARCHAR(100)
+);
+
+CREATE TABLE Department (
+    dept_id    INT PRIMARY KEY,
+    name       VARCHAR(100),
+    faculty_id INT,
+    head_id    INT            -- teacher who heads the department
+);
+
+CREATE TABLE Program (
+    program_id INT PRIMARY KEY,
+    name       VARCHAR(100),
+    dept_id    INT
+);
+
+CREATE TABLE Course (
+    course_id INT PRIMARY KEY,
+    name      VARCHAR(100),
+    credits   INT,
+    dept_id   INT
+);
+
+CREATE TABLE Prerequisite (
+    course_id       INT,
+    prerequisite_id INT,
+    PRIMARY KEY (course_id, prerequisite_id)
+);
+
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY,
+    name       VARCHAR(100),
+    program_id INT
+);
+
+CREATE TABLE Teacher (
+    teacher_id INT PRIMARY KEY,
+    name       VARCHAR(100),
+    dept_id    INT
+);
+
+CREATE TABLE Enrollment (
+    student_id INT,
+    course_id  INT,
+    semester   VARCHAR(20),
+    grade      VARCHAR(2),
+    PRIMARY KEY (student_id, course_id, semester)
+);
+
+CREATE TABLE Teaches (
+    teacher_id INT,
+    course_id  INT,
+    semester   VARCHAR(20),
+    PRIMARY KEY (teacher_id, course_id, semester)
+);
+
+CREATE TABLE Classroom (
+    room_id  INT PRIMARY KEY,
+    room_no  VARCHAR(20),
+    capacity INT
+);
+
+CREATE TABLE Timetable (
+    timetable_id INT PRIMARY KEY,
+    course_id    INT,
+    room_id      INT,
+    semester     VARCHAR(20),
+    day          VARCHAR(10),
+    start_time   TIME,
+    end_time     TIME
+);
+
+CREATE TABLE Examination (
+    exam_id   INT PRIMARY KEY,
+    course_id INT,
+    room_id   INT,
+    semester  VARCHAR(20),
+    exam_date DATE
+);
