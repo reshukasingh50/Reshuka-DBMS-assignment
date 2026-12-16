@@ -1,0 +1,75 @@
+DROP TABLE IF EXISTS Branch, Customer, Account, Account_Holder, Bank_Transaction,
+    Loan, Guarantor, Repayment, Card, Employee;
+
+CREATE TABLE Branch (
+    branch_id INT PRIMARY KEY,
+    name      VARCHAR(100),
+    city      VARCHAR(50)
+);
+
+CREATE TABLE Customer (
+    customer_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    phone       VARCHAR(20)
+);
+
+CREATE TABLE Account (
+    account_no INT PRIMARY KEY,
+    type       VARCHAR(20),     -- savings, current, fixed deposit
+    balance    DECIMAL(12,2),
+    branch_id  INT
+);
+
+-- Allows joint accounts
+CREATE TABLE Account_Holder (
+    account_no  INT,
+    customer_id INT,
+    PRIMARY KEY (account_no, customer_id)
+);
+
+CREATE TABLE Bank_Transaction (
+    transaction_id INT PRIMARY KEY,
+    account_no     INT,
+    to_account_no  INT,          
+    type           VARCHAR(20),  
+    amount         DECIMAL(12,2),
+    txn_date       DATETIME
+);
+
+CREATE TABLE Loan (
+    loan_id       INT PRIMARY KEY,
+    customer_id   INT,
+    branch_id     INT,
+    amount        DECIMAL(12,2),
+    interest_rate DECIMAL(5,2)
+);
+
+CREATE TABLE Guarantor (
+    loan_id     INT,
+    customer_id INT,             
+    PRIMARY KEY (loan_id, customer_id)
+);
+
+CREATE TABLE Repayment (
+    loan_id        INT,
+    installment_no INT,
+    due_date       DATE,
+    amount         DECIMAL(12,2),
+    paid_date      DATE,
+    PRIMARY KEY (loan_id, installment_no)
+);
+
+CREATE TABLE Card (
+    card_no     VARCHAR(20) PRIMARY KEY,
+    customer_id INT,
+    account_no  INT,
+    type        VARCHAR(10),     
+    expiry_date DATE
+);
+
+CREATE TABLE Employee (
+    employee_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    job         VARCHAR(50),
+    branch_id   INT
+);
