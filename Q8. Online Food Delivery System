@@ -1,0 +1,82 @@
+DROP TABLE IF EXISTS Restaurant, Menu_Item, Customer, Address, Rider, Coupon,
+    Orders, Order_Item, Order_Status, Payment, Rating;
+
+CREATE TABLE Restaurant (
+    restaurant_id INT PRIMARY KEY,
+    name          VARCHAR(100),
+    phone         VARCHAR(20)
+);
+
+CREATE TABLE Menu_Item (
+    item_id       INT PRIMARY KEY,
+    restaurant_id INT,
+    name          VARCHAR(100),
+    price         DECIMAL(8,2)
+);
+
+CREATE TABLE Customer (
+    customer_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    phone       VARCHAR(20)
+);
+
+CREATE TABLE Address (
+    address_id  INT PRIMARY KEY,
+    customer_id INT,
+    street      VARCHAR(100),
+    city        VARCHAR(50)
+);
+
+CREATE TABLE Rider (
+    rider_id INT PRIMARY KEY,
+    name     VARCHAR(100),
+    phone    VARCHAR(20)
+);
+
+CREATE TABLE Coupon (
+    coupon_code VARCHAR(20) PRIMARY KEY,
+    discount    DECIMAL(8,2),
+    expiry_date DATE
+);
+
+-- One restaurant and one rider per order
+CREATE TABLE Orders (
+    order_id      INT PRIMARY KEY,
+    customer_id   INT,
+    restaurant_id INT,
+    rider_id      INT,
+    address_id    INT,
+    coupon_code   VARCHAR(20),
+    order_date    DATETIME
+);
+
+CREATE TABLE Order_Item (
+    order_id INT,
+    item_id  INT,
+    quantity INT,
+    price    DECIMAL(8,2),
+    PRIMARY KEY (order_id, item_id)
+);
+
+CREATE TABLE Order_Status (
+    order_id    INT,
+    status      VARCHAR(20),   -- placed, prepared, picked up, delivered
+    status_time DATETIME,
+    PRIMARY KEY (order_id, status)
+);
+
+CREATE TABLE Payment (
+    payment_id INT PRIMARY KEY,
+    order_id   INT,
+    amount     DECIMAL(10,2),
+    method     VARCHAR(30),
+    status     VARCHAR(20)
+);
+
+CREATE TABLE Rating (
+    rating_id         INT PRIMARY KEY,
+    order_id          INT,
+    restaurant_rating INT CHECK (restaurant_rating BETWEEN 1 AND 5),
+    rider_rating      INT CHECK (rider_rating BETWEEN 1 AND 5),
+    comments          VARCHAR(300)
+);
