@@ -1,0 +1,89 @@
+DROP TABLE IF EXISTS Theatre, Screen, Seat, Movie, Movie_Cast, Show_Time,
+    Customer, Offer, Booking, Booking_Seat, Food_Combo, Booking_Food, Payment;
+
+CREATE TABLE Theatre (
+    theatre_id INT PRIMARY KEY,
+    name       VARCHAR(100),
+    city       VARCHAR(50)
+);
+
+CREATE TABLE Screen (
+    screen_id  INT PRIMARY KEY,
+    theatre_id INT,
+    name       VARCHAR(50)
+);
+
+CREATE TABLE Seat (
+    seat_id   INT PRIMARY KEY,
+    screen_id INT,
+    seat_no   VARCHAR(5),
+    type      VARCHAR(20)
+);
+
+CREATE TABLE Movie (
+    movie_id INT PRIMARY KEY,
+    title    VARCHAR(100),
+    genre    VARCHAR(50),
+    language VARCHAR(30),
+    duration INT              
+);
+
+CREATE TABLE Movie_Cast (
+    movie_id   INT,
+    actor_name VARCHAR(100),
+    PRIMARY KEY (movie_id, actor_name)
+);
+
+CREATE TABLE Show_Time (
+    show_id      INT PRIMARY KEY,
+    movie_id     INT,
+    screen_id    INT,
+    start_time   DATETIME,
+    ticket_price DECIMAL(8,2)
+);
+
+CREATE TABLE Customer (
+    customer_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    phone       VARCHAR(20)
+);
+
+CREATE TABLE Offer (
+    offer_id INT PRIMARY KEY,
+    name     VARCHAR(50),
+    discount DECIMAL(8,2)
+);
+
+CREATE TABLE Booking (
+    booking_id   INT PRIMARY KEY,
+    customer_id  INT,
+    show_id      INT,
+    offer_id     INT,
+    booking_date DATETIME
+);
+
+CREATE TABLE Booking_Seat (
+    booking_id INT,
+    seat_id    INT,
+    PRIMARY KEY (booking_id, seat_id)
+);
+
+CREATE TABLE Food_Combo (
+    combo_id INT PRIMARY KEY,
+    name     VARCHAR(50),
+    price    DECIMAL(8,2)
+);
+
+CREATE TABLE Booking_Food (
+    booking_id INT,
+    combo_id   INT,
+    quantity   INT,
+    PRIMARY KEY (booking_id, combo_id)
+);
+
+CREATE TABLE Payment (
+    payment_id INT PRIMARY KEY,
+    booking_id INT,
+    amount     DECIMAL(10,2),
+    mode       VARCHAR(20)     
+);
