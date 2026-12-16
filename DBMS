@@ -1,0 +1,56 @@
+Q1. Library Management System
+A library keeps records of books, members and staff. Each book has an ISBN, title, publisher, edition and price, and may have several authors. Members borrow books and 
+each loan has an issue date, due date and return date. Members may also reserve books and pay fines for late returns. Staff members issue and receive the books.
+CREATE TABLE Book (
+    isbn      VARCHAR(20) PRIMARY KEY,
+    title     VARCHAR(100),
+    publisher VARCHAR(100),
+    edition   VARCHAR(20),
+    price     DECIMAL(8,2)
+);
+
+CREATE TABLE Author (
+    author_id INT PRIMARY KEY,
+    name      VARCHAR(100)
+);
+
+CREATE TABLE Book_Author (
+    isbn      VARCHAR(20),
+    author_id INT,
+    PRIMARY KEY (isbn, author_id)
+);
+
+CREATE TABLE Members (
+    member_id INT PRIMARY KEY,
+    name      VARCHAR(100)
+);
+
+CREATE TABLE Staff (
+    staff_id INT PRIMARY KEY,
+    name     VARCHAR(100)
+);
+
+CREATE TABLE Loan (
+    loan_id     INT PRIMARY KEY,
+    isbn        VARCHAR(20),
+    member_id   INT,
+    issued_by   INT,
+    received_by INT,
+    issue_date  DATE,
+    due_date    DATE,
+    return_date DATE
+);
+
+CREATE TABLE Reservation (
+    reservation_id INT PRIMARY KEY,
+    isbn           VARCHAR(20),
+    member_id      INT,
+    reserve_date   DATE
+);
+
+CREATE TABLE Fine (
+    fine_id   INT PRIMARY KEY,
+    loan_id   INT,
+    amount    DECIMAL(8,2),
+    paid_date DATE
+);
