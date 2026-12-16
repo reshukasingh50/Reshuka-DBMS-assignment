@@ -1,0 +1,90 @@
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    name    VARCHAR(100)
+);
+
+CREATE TABLE Doctor (
+    doctor_id INT PRIMARY KEY,
+    name      VARCHAR(100),
+    dept_id   INT
+);
+
+CREATE TABLE Doctor_Specialization (
+    doctor_id INT,
+    field     VARCHAR(100),
+    PRIMARY KEY (doctor_id, field)
+);
+
+CREATE TABLE Nurse (
+    nurse_id INT PRIMARY KEY,
+    name     VARCHAR(100),
+    dept_id  INT
+);
+
+CREATE TABLE Patient (
+    patient_id INT PRIMARY KEY,
+    name       VARCHAR(100),
+    gender     VARCHAR(10),
+    phone      VARCHAR(20)
+);
+
+CREATE TABLE Room (
+    room_id INT PRIMARY KEY,
+    type    VARCHAR(20)        -- Room or Ward
+);
+
+CREATE TABLE Admission (
+    admission_id   INT PRIMARY KEY,
+    patient_id     INT,
+    room_id        INT,
+    admit_date     DATE,
+    discharge_date DATE
+);
+
+CREATE TABLE Treatment (
+    patient_id INT,
+    doctor_id  INT,
+    PRIMARY KEY (patient_id, doctor_id)
+);
+
+CREATE TABLE Appointment (
+    appointment_id   INT PRIMARY KEY,
+    patient_id       INT,
+    doctor_id        INT,
+    appointment_date DATE
+);
+
+CREATE TABLE Medicine (
+    medicine_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    price       DECIMAL(8,2)
+);
+
+CREATE TABLE Prescription (
+    prescription_id   INT PRIMARY KEY,
+    patient_id        INT,
+    doctor_id         INT,
+    prescription_date DATE
+);
+
+CREATE TABLE Prescription_Medicine (
+    prescription_id INT,
+    medicine_id     INT,
+    dosage          VARCHAR(50),
+    PRIMARY KEY (prescription_id, medicine_id)
+);
+
+CREATE TABLE Lab_Test (
+    test_id    INT PRIMARY KEY,
+    patient_id INT,
+    test_name  VARCHAR(100),
+    test_date  DATE,
+    result     VARCHAR(200)
+);
+
+CREATE TABLE Bill (
+    bill_id    INT PRIMARY KEY,
+    patient_id INT,
+    amount     DECIMAL(10,2),
+    bill_date  DATE
+);
