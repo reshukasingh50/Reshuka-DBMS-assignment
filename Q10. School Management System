@@ -1,0 +1,88 @@
+DROP TABLE IF EXISTS Teacher, Class, Section, Subject, Teaching, Driver,
+    Bus_Route, Student, Guardian, Student_Guardian, Attendance,
+    Exam_Result, Fee_Payment;
+
+CREATE TABLE Teacher (
+    teacher_id INT PRIMARY KEY,
+    name       VARCHAR(100),
+    phone      VARCHAR(20)
+);
+
+CREATE TABLE Class (
+    class_id         INT PRIMARY KEY,
+    name             VARCHAR(20),
+    class_teacher_id INT
+);
+
+CREATE TABLE Section (
+    section_id INT PRIMARY KEY,
+    name       VARCHAR(10),
+    class_id   INT
+);
+
+CREATE TABLE Subject (
+    subject_id INT PRIMARY KEY,
+    name       VARCHAR(50)
+);
+
+-- Which teacher teaches which subject to which section
+CREATE TABLE Teaching (
+    teacher_id INT,
+    subject_id INT,
+    section_id INT,
+    PRIMARY KEY (teacher_id, subject_id, section_id)
+);
+
+CREATE TABLE Driver (
+    driver_id  INT PRIMARY KEY,
+    name       VARCHAR(100),
+    license_no VARCHAR(30)
+);
+
+CREATE TABLE Bus_Route (
+    route_id   INT PRIMARY KEY,
+    route_name VARCHAR(100),
+    driver_id  INT
+);
+
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY,
+    name       VARCHAR(100),
+    section_id INT,
+    route_id   INT              -- NULL if the student doesn't use the bus
+);
+
+CREATE TABLE Guardian (
+    guardian_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    phone       VARCHAR(20)
+);
+
+CREATE TABLE Student_Guardian (
+    student_id  INT,
+    guardian_id INT,
+    relation    VARCHAR(20),
+    PRIMARY KEY (student_id, guardian_id)
+);
+
+CREATE TABLE Attendance (
+    student_id      INT,
+    attendance_date DATE,
+    status          VARCHAR(10),
+    PRIMARY KEY (student_id, attendance_date)
+);
+
+CREATE TABLE Exam_Result (
+    student_id INT,
+    subject_id INT,
+    exam_name  VARCHAR(50),
+    marks      DECIMAL(5,2),
+    PRIMARY KEY (student_id, subject_id, exam_name)
+);
+
+CREATE TABLE Fee_Payment (
+    payment_id   INT PRIMARY KEY,
+    student_id   INT,
+    amount       DECIMAL(10,2),
+    payment_date DATE
+);
