@@ -1,0 +1,77 @@
+DROP TABLE IF EXISTS Branch, Room_Type, Room, Guest, Reservation,
+    Reservation_Room, Service, Service_Usage, Employee, Invoice, Payment;
+
+CREATE TABLE Branch (
+    branch_id INT PRIMARY KEY,
+    name      VARCHAR(100),
+    city      VARCHAR(50)
+);
+
+CREATE TABLE Room_Type (
+    type_id INT PRIMARY KEY,
+    name    VARCHAR(50),
+    price   DECIMAL(10,2)
+);
+
+CREATE TABLE Room (
+    room_id   INT PRIMARY KEY,
+    room_no   VARCHAR(10),
+    branch_id INT,
+    type_id   INT
+);
+
+CREATE TABLE Guest (
+    guest_id INT PRIMARY KEY,
+    name     VARCHAR(100),
+    phone    VARCHAR(20)
+);
+
+CREATE TABLE Reservation (
+    reservation_id INT PRIMARY KEY,
+    guest_id       INT,
+    check_in       DATE,
+    check_out      DATE
+);
+
+-- One reservation can have many rooms
+CREATE TABLE Reservation_Room (
+    reservation_id INT,
+    room_id        INT,
+    PRIMARY KEY (reservation_id, room_id)
+);
+
+CREATE TABLE Service (
+    service_id INT PRIMARY KEY,
+    name       VARCHAR(50),     -- meals, laundry, spa
+    price      DECIMAL(10,2)
+);
+
+CREATE TABLE Service_Usage (
+    usage_id       INT PRIMARY KEY,
+    reservation_id INT,
+    service_id     INT,
+    quantity       INT,
+    usage_date     DATE
+);
+
+CREATE TABLE Employee (
+    employee_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    job         VARCHAR(50),
+    branch_id   INT
+);
+
+CREATE TABLE Invoice (
+    invoice_id     INT PRIMARY KEY,
+    reservation_id INT,
+    total_amount   DECIMAL(10,2),
+    invoice_date   DATE
+);
+
+CREATE TABLE Payment (
+    payment_id   INT PRIMARY KEY,
+    invoice_id   INT,
+    amount       DECIMAL(10,2),
+    method       VARCHAR(30),
+    payment_date DATE
+);
