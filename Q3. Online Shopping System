@@ -1,0 +1,65 @@
+CREATE TABLE Customer (
+    customer_id INT PRIMARY KEY,
+    name        VARCHAR(100),
+    email       VARCHAR(100),
+    phone       VARCHAR(20)
+);
+
+CREATE TABLE Address (
+    address_id  INT PRIMARY KEY,
+    customer_id INT,
+    street      VARCHAR(100),
+    city        VARCHAR(50),
+    postal_code VARCHAR(20)
+);
+
+CREATE TABLE Category (
+    category_id INT PRIMARY KEY,
+    name        VARCHAR(100)
+);
+
+CREATE TABLE Seller (
+    seller_id INT PRIMARY KEY,
+    name      VARCHAR(100)
+);
+
+CREATE TABLE Product (
+    product_id  INT PRIMARY KEY,
+    name        VARCHAR(100),
+    price       DECIMAL(10,2),
+    category_id INT,
+    seller_id   INT
+);
+
+CREATE TABLE Orders (
+    order_id    INT PRIMARY KEY,
+    customer_id INT,
+    address_id  INT,
+    order_date  DATE
+);
+
+-- Products and quantities in each order
+CREATE TABLE Order_Item (
+    order_id   INT,
+    product_id INT,
+    quantity   INT,
+    price      DECIMAL(10,2),
+    PRIMARY KEY (order_id, product_id)
+);
+
+CREATE TABLE Payment (
+    payment_id   INT PRIMARY KEY,
+    order_id     INT,
+    amount       DECIMAL(10,2),
+    method       VARCHAR(30),
+    payment_date DATE
+);
+
+CREATE TABLE Review (
+    review_id     INT PRIMARY KEY,
+    customer_id   INT,
+    product_id    INT,
+    rating        INT CHECK (rating BETWEEN 1 AND 5),
+    review_text   VARCHAR(500),
+    review_date   DATE
+);
